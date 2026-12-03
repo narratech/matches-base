@@ -1,48 +1,58 @@
 # Aprendizaje Automático y Minería de Datos
 # Entorno Conda para la asignatura
 # Autor: Federico Peinado (2026)
+
+# Preparación del entorno Conda
+# conda config --set solver libmamba
+# conda config --set channel_priority strict
+# conda env create -f environment.yml
+
 name: aam
 
-# Conda Forge garantiza binarios optimizados e idénticos en Windows, macOS y Linux
+# Usar únicamente conda-forge evita conflictos entre canales y acelera la resolución
 channels:
   - conda-forge
-  - defaults
 
 dependencies:
-  # Versión base de Python, rápida, madura, estable y compatible
-  #- python=3.12.*
-  # Para ML-Agents se necesita esta otra
+  # Versión base de Python requerida por ML-Agents 1.1.0
   - python=3.10.12
+  - setuptools<70.0
 
-  # Integración con VS Code y Jupyter Notebooks (detección inmediata de kernel ejecutable)
+  # Integración con VS Code y Jupyter Notebooks
   - ipykernel
   - ipywidgets>=8.1
-  - msgpack-python # Añadido expresamente para evitar conflicto con jupyter_client
 
-  # Manipulación y cálculo de datos (ya en el ecosistema NumPy 2.x)
-  # Lo ideal sería usar el ecosistema de numpy>=2.0, pero PyTorch requiere algo más clásico
-  - numpy>=1-26,<2.0
+  # Manipulación y cálculo de datos (fijado a 1.23.5 porque parece que es el que menos problemas da)
+  - numpy=1.23.5
   - pandas>=2.2
   - scipy>=1.11
 
-  # Minería de datos y Aprendizaje Automático
-  - scikit-learn>=1.4
+  # Minería de datos, Reglas de Asociación y Aprendizaje Automático
+  - scikit-learn>=1.4,<1.6
   - statsmodels
+  - mlxtend==0.23.4
+  - kneed>=0.8
 
-  # Visualización de datos
+  # Visualización de datos (incluso interactivos)
   - matplotlib>=3.8
   - seaborn>=0.13
   - plotly>=5.20
+  - nbformat
 
-  # Aprendizaje por refuerzo
-  - pytorch>=2.2.0
+  # Utilidades, PyTorch (CPU Only) y dependencias de ML-Agents desde conda-forge
   - tensorboard
-  - protobuf<5.0
+  - protobuf>=3.20.0,<3.21.0
+  - msgpack-python
+  - grpcio
+  - pillow
+  - gymnasium=0.29.1
+  - pygame>=2.5
+  - deap=1.4.3
 
-  # Opcional: Si usas bibliotecas instalables solo vía PyPI/pip
-  # Por ejemplo ML-Agents vía Pip sobre el entorno de Conda
+  # PyTorch (solo CPU) y paquetes exclusivos de Unity vía PyPI/pip (no existen en conda-forge)
   - pip
   - pip:
-    - mlagents==1.1.0
-    - mlagents-envs==1.1.0
-    - gym-unity
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch==2.2.1+cpu
+      - mlagents==1.1.0
+ 

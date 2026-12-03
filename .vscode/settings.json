@@ -1,0 +1,8 @@
+{
+    "errorLens.excludePatterns": [
+        "**/*.ipynb"
+    ],
+    "ruff.lint.notebook": {
+        "ignore": ["F401", "F841", "E402", "B018"]
+    }
+}
